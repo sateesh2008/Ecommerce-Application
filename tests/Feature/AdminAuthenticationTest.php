@@ -10,6 +10,11 @@ class AdminAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_root_redirects_to_the_admin_login_page(): void
+    {
+        $this->get('/')->assertRedirect('/admin/login');
+    }
+
     public function test_admin_can_log_in(): void
     {
         $admin = $this->createAdmin();
